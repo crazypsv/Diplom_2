@@ -17,7 +17,11 @@ class User:
         "email": 'puzachev_250405@gmail.com',
         "password": "crazypsv41"}
 
-    data_negative = {
+    wrong_password_data = {
+        "email": 'puzachev_2504405@gmail.com',
+        "password": "crazypsv411"}
+
+    wrong_username_data = {
         "email": 'puzachev_250444405@gmail.com',
         "password": "crazypsv41"}
 

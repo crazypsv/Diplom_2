@@ -14,8 +14,12 @@ class Testlogin:
         response = requests.post(f'{Urls.MAIN_URL}{Handlers.LOGIN}', data=User.data_correct)
         assert response.status_code == 200 and response.json().get('success') == True
 
-    @allure.description('При авторизация под пользователем с некорректным логином/паролем, срабатывает allert')
-    @allure.title('Авторизация с некорректным логином/паролем')
-    def test_login_user_error(self):
-        response = requests.post(f'{Urls.MAIN_URL}{Handlers.LOGIN}', data=User.data_negative)
-        assert response.status_code == 401 and response.json().get('success') == False
+    @pytest.mark.parametrize("login_data", [User.wrong_username_data(), User.wrong_password_data()])
+    @allure.suite("Авторизация пользователя")
+    class TestLoginUser:
+
+        @allure.description("Авторизация с некорректными данными")
+        @allure.title("Авторизация с некорректным логином или паролем")
+        def test_login_user_error(self, login_data):
+            response = requests.post(f"{Urls.MAIN_URL}{Handlers.LOGIN}", data=login_data)
+            assert response.status_code == 401 and response.json().get('success') is False
