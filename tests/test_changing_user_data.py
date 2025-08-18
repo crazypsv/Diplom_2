@@ -30,7 +30,7 @@ class TestChangingUserData:
         with allure.step("Отправляем PATCH-запрос на обновление пароля"):
             r = requests.patch(f"{Urls.MAIN_URL}{Handlers.CHANGE_USER_DATA}", headers=token, data=payload)
 
-        with allure.step("Проверяем, что статус-код равен 200ии новый password совпадает с отправленным значением"):
+        with allure.step("Проверяем, что статус-код равен 200 и новый password совпадает с отправленным значением"):
             assert r.status_code == 200 and r.json().get("success") is True
 
     @allure.description("При попытке сменить name у авторизованного пользователя, изменение данных происходит успешно")

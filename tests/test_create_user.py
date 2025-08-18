@@ -15,11 +15,14 @@ class TestCreateUser:
         response = requests.post(f'{Urls.MAIN_URL}{Handlers.CREATE_USER}', data=User.create_data_user())
         assert response.status_code == 200 and response.json()["success"] is True
 
-    @allure.description('При создании дублирующего пользователя проверяем, что код ответа: 403')
-    @allure.title('Создание пользователя который уже есть в системе')
-    def test_create_double_user_error(self):
-        response = requests.post(f'{Urls.MAIN_URL}{Handlers.CREATE_USER}', data=User.data_double)
-        assert response.status_code == 403 and 'User already exists' in response.text
+    @allure.description("При создании дублирующего пользователя проверяем, что код ответа: 403")
+    @allure.title("Создание пользователя, который уже есть в системе")
+    def test_create_double_user_error(self, registered_user):
+        with allure.step("Регистрация дублирующего пользователя"):
+            response = requests.post(f"{Urls.MAIN_URL}{Handlers.CREATE_USER}", data=registered_user)
+
+        with allure.step("Проверка что статус-код 403 и сообщение об ошибке User already exists"):
+            assert response.status_code == 403 and 'User already exists' in response.text
 
     @allure.description('При создании пользователя с некорректыми данными проверяем, что код ответа: 403')
     @allure.title('Создание пользователя с некорректными данными/ с незаполненными обязательными полями')
